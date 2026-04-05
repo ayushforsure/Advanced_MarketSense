@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company News</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .nav-link {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background-color: #2a2a2a;
+    color: #f0b429;
+}
+
+       
+        /* COMPANY HEADER */
+        .company-header {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .company-header-left h1 {
+            font-size: 26px;
+            color: #f0b429;
+            margin-bottom: 8px;
+        }
+
+        .company-header-left p {
+            font-size: 14px;
+            color: #aaaaaa;
+            margin-bottom: 5px;
+        }
+
+        .company-header-right {
+            text-align: right;
+        }
+
+        .stock-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        .stock-change {
+            font-size: 14px;
+            color: #4caf50;
+            margin-top: 4px;
+        }
+
+        .stock-change.negative {
+            color: #f44336;
+        }
+
+        /* QUICK STATS */
+        .quick-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px 20px;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #aaaaaa;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card h3 {
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 18px;
+            color: #f0b429;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        /* NEWS CARD */
+        .news-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .news-card h3 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .news-meta {
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 10px;
+        }
+
+        .news-meta span {
+            margin-right: 15px;
+        }
+
+        .key-points-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #f0b429;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card ul {
+            padding-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        .news-card ul li {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        /* TAGS */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bullish { background-color: #1a3a1a; color: #4caf50; }
+        .bearish { background-color: #3a1a1a; color: #f44336; }
+        .neutral { background-color: #2a2a1a; color: #f0b429; }
+
+        /* CARD LINKS */
+        .card-links {
+            margin-top: 10px;
+            font-size: 13px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card-links a {
+            color: #f0b429;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* RELATED COMPANIES */
+        .related-companies {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .related-company-btn {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: #f0b429;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .related-company-btn:hover {
+            background-color: #f0b429;
+            color: #000000;
+        }
+
+        /* OVERALL SENTIMENT */
+        .sentiment-bar {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .sentiment-bar p {
+            font-size: 13px;
+            color: #aaaaaa;
+        }
+
+        .sentiment-bar h3 {
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        .sentiment-indicator {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .sentiment-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4caf50;
+        }
+
+        .sentiment-dot.bearish {
+            background-color: #f44336;
+        }
+
+        .sentiment-dot.neutral {
+            background-color: #f0b429;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+<nav style="
+    background-color: #141414;
+    border-bottom: 1px solid #333;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 55px;
+">
+    <a href="index.html" style="
+        color: #f0b429;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    ">📊 MarketSense</a>
+
+    <div style="display: flex; gap: 5px; align-items: center;">
+        <a href="index.html" class="nav-link">🌍 Geo News</a>
+        <a href="index.html#commodities-section" class="nav-link">🥇 Commodities</a>
+        <a href="sectors.html" class="nav-link">🏭 Sectors</a>
+        <a href="impact.html" class="nav-link">📊 Impact</a>
+        <a href="company.html" class="nav-link">🏢 Companies</a>
+        <a href="portfolio.html" class="nav-link">💼 Portfolio</a>
+        <a href="admin.html" class="nav-link" style="color:#aaaaaa;">⚙️ Admin</a>
+    </div>
+</nav>
+
+
+
+    <!-- COMPANY HEADER -->
+    <div class="company-header">
+        <div class="company-header-left">
+            <h1 id="company-name">🏢 Reliance Industries</h1>
+            <p>🏭 Sector: Energy &nbsp;|&nbsp; 📊 NSE: RELIANCE &nbsp;|&nbsp; BSE: 500325</p>
+            <p>🌍 Market Cap: ₹19.2 Lakh Crore &nbsp;|&nbsp; 📈 Large Cap</p>
+        </div>
+        <div class="company-header-right">
+            <div class="stock-price" id="stock-price">₹2,847</div>
+            <div class="stock-change" id="stock-change">▲ +42.30 (1.51%)</div>
+        </div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <p>52W High</p>
+            <h3 id="high52">₹3,024</h3>
+        </div>
+        <div class="stat-card">
+            <p>52W Low</p>
+            <h3 id="low52">₹2,220</h3>
+        </div>
+        <div class="stat-card">
+            <p>P/E Ratio</p>
+            <h3 id="pe-ratio">28.4x</h3>
+        </div>
+        <div class="stat-card">
+            <p>Dividend</p>
+            <h3 id="dividend">₹10/share</h3>
+        </div>
+        <div class="stat-card">
+            <p>Volume</p>
+            <h3 id="volume">4.2M</h3>
+        </div>
+    </div>
+
+    <!-- OVERALL SENTIMENT -->
+    <div class="sentiment-bar">
+        <div>
+            <p>Overall News Sentiment</p>
+            <h3>Mostly Bullish — 3 Bullish, 1 Neutral, 0 Bearish</h3>
+        </div>
+        <div class="sentiment-indicator">
+            <div class="sentiment-dot"></div>
+            <span style="font-size:13px; color:#4caf50;">Bullish</span>
+        </div>
+    </div>
+
+    <!-- LATEST NEWS -->
+    <div class="section-title" id="news-title"></div>
+    <div id="company-news-container"></div>
+
+   
+
+    <!-- RELATED COMPANIES -->
+    <div class="section-title">🏭 Other Energy Sector Companies</div>
+    <div class="related-companies">
+        <a href="company.html?name=ongc" class="related-company-btn">🏢 ONGC</a>
+        <a href="company.html?name=oilindia" class="related-company-btn">🏢 Oil India</a>
+        <a href="company.html?name=bpcl" class="related-company-btn">🏢 BPCL</a>
+        <a href="company.html?name=hpcl" class="related-company-btn">🏢 HPCL</a>
+        <a href="company.html?name=ioc" class="related-company-btn">🏢 IOC</a>
+        <a href="company.html?name=ntpc" class="related-company-btn">🏢 NTPC</a>
+    </div>
+<script src="database.js"></script>
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const company = params.get("name");
+
+console.log("Company:", company);
+
+// Simple database
+const companyDetails = {
+    reliance: {
+        name: "🏢 Reliance Industries",
+        price: "₹2,847",
+        change: "▲ +42.30 (1.51%)",
+        high52: "₹3,024",
+        low52: "₹2,220",
+        pe: "28.4x"
+    },
+    tcs: {
+        name: "🏢 TCS",
+        price: "₹4,100",
+        change: "▲ +20 (0.5%)",
+        high52: "₹4,300",
+        low52: "₹3,200",
+        pe: "32x",
+        dividend: "₹10/share",
+        volume: "4.2M"
+
+    }
+};
+
+// Load data
+if (companyDetails[company]) {
+    const data = companyDetails[company];
+
+    document.getElementById("news-title").innerText = "📰 Latest News — " + data.name;
+    document.getElementById("company-name").innerText = data.name;
+    document.getElementById("stock-price").innerText = data.price;
+    document.getElementById("stock-change").innerText = data.change;
+    document.getElementById("high52").innerText = data.high52;
+    document.getElementById("low52").innerText = data.low52;
+    document.getElementById("pe-ratio").innerText = data.pe;
+    document.getElementById("dividend").innerText = data.dividend || "N/A";
+    document.getElementById("volume").innerText = data.volume || "N/A";
+    
+
+}
+else {
+    document.getElementById("company-name").innerText = "Company Not Found";
+    document.getElementById("news-title").innerText = "No Data Available";
+}
+
+async function loadCompanyNews() {
+
+    const response = await fetch('./news_data.json');
+    const newsData = await response.json();
+
+    const relatedNews = newsData.filter(item => {
+    // detectCompanies returns array of objects
+    // so we check if any company's id matches
+    const detected = detectCompanies(item.title, item.summary);
+    return detected.some(c => c.id === company);
+});
+    const container = document.getElementById("company-news-container");
+
+    container.innerHTML = "";
+
+    if (relatedNews.length === 0) {
+    container.innerHTML = "<p>No news found for this company</p>";
+    return;
+}
+
+    relatedNews.forEach(item => {
+
+        const card = `
+        <div class="news-card">
+            <h3>${item.title}</h3>
+            <div class="news-meta">
+                <span>📰 ${item.source}</span>
+                <span>📅 ${item.fetched_at}</span>
+            </div>
+            <div class="key-points-title">🔑 Summary</div>
+<ul>
+  <li>${item.summary}</li>
+</ul>
+        </div>
+        `;
+
+        container.innerHTML += card;
+
+    });
+
+}
+
+loadCompanyNews();
+
+</script>
+</body>
+</html>

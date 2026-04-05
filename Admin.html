@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Market News Dashboard</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .nav-link {
+     color: #cccccc;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background-color: #2a2a2a;
+    color: #f0b429;
+}
+
+        /* HEADER */
+        .header {
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #f0b429;
+        }
+
+        .header a {
+            color: #f0b429;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        /* FORM CONTAINER */
+        .form-container {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            font-size: 18px;
+            color: #f0b429;
+            margin-bottom: 20px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        /* FORM FIELDS */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background-color: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 10px 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border: 1px solid #f0b429;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select option {
+            background-color: #1a1a1a;
+        }
+
+        /* KEY POINTS */
+        .keypoints-container {
+            margin-bottom: 10px;
+        }
+
+        .keypoint-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .keypoint-row input {
+            flex: 1;
+            background-color: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 10px 14px;
+            outline: none;
+        }
+
+        .keypoint-row input:focus {
+            border: 1px solid #f0b429;
+        }
+
+        .remove-btn {
+            background-color: #3a1a1a;
+            color: #f44336;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .remove-btn:hover {
+            background-color: #f44336;
+            color: #ffffff;
+        }
+
+        .add-keypoint-btn {
+            background-color: #1a1a2a;
+            color: #f0b429;
+            border: 1px solid #f0b429;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .add-keypoint-btn:hover {
+            background-color: #f0b429;
+            color: #000000;
+        }
+
+        /* IMPACT SELECTOR */
+        .impact-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .impact-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #0f0f0f;
+            color: #aaaaaa;
+            transition: all 0.2s;
+        }
+
+        .impact-btn.selected-bullish {
+            background-color: #1a3a1a;
+            color: #4caf50;
+            border-color: #4caf50;
+        }
+
+        .impact-btn.selected-bearish {
+            background-color: #3a1a1a;
+            color: #f44336;
+            border-color: #f44336;
+        }
+
+        .impact-btn.selected-neutral {
+            background-color: #2a2a1a;
+            color: #f0b429;
+            border-color: #f0b429;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            width: 100%;
+            background-color: #f0b429;
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #d4a020;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-msg {
+            display: none;
+            background-color: #1a3a1a;
+            border: 1px solid #4caf50;
+            color: #4caf50;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* NEWS LIST */
+        .news-list-container {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .news-list-container h2 {
+            font-size: 18px;
+            color: #f0b429;
+            margin-bottom: 20px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        .news-item {
+            background-color: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .news-item-content h4 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .news-item-content p {
+            font-size: 12px;
+            color: #aaaaaa;
+        }
+
+        .delete-btn {
+            background-color: #3a1a1a;
+            color: #f44336;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .delete-btn:hover {
+            background-color: #f44336;
+            color: #ffffff;
+        }
+
+        .empty-msg {
+            color: #aaaaaa;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* TAG */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .bullish { background-color: #1a3a1a; color: #4caf50; }
+        .bearish { background-color: #3a1a1a; color: #f44336; }
+        .neutral { background-color: #2a2a1a; color: #f0b429; }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+<nav style="
+    background-color: #141414;
+    border-bottom: 1px solid #333;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 55px;
+">
+    <a href="index.html" style="
+        color: #f0b429;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    ">📊 MarketSense</a>
+
+    <div style="display: flex; gap: 5px; align-items: center;">
+        <a href="index.html" class="nav-link">🌍 Geo News</a>
+        <a href="index.html#commodities-section" class="nav-link">🥇 Commodities</a>
+        <a href="index.html#sector-section" class="nav-link">🏭 Sectors</a>
+        <a href="impact.html" class="nav-link">📊 Impact</a>
+        <a href="company.html" class="nav-link">🏢 Companies</a>
+        <a href="portfolio.html" class="nav-link">💼 Portfolio</a>
+        <a href="admin.html" class="nav-link" style="color:#aaaaaa;">⚙️ Admin</a>
+    </div>
+</nav>
+
+   
+
+    <!-- ADD NEWS FORM -->
+    <div class="form-container">
+        <h2>➕ Add News Manually</h2>
+
+        <!-- NEWS TYPE -->
+        <div class="form-group">
+            <label>📌 News Type</label>
+            <select id="news-type">
+                 <option value="">-- Select News Type --</option>
+                 <option value="geopolitical">🌍 Geopolitical News</option>
+                 <option value="commodity">🥇 Commodity News</option>
+                 <option value="sector">🏭 Sector News</option>
+            </select>
+        </div>
+
+        
+        <!-- HEADLINE -->
+        <div class="form-group">
+            <label>📰 Headline</label>
+            <input type="text" id="headline" placeholder="e.g. Russia restricts oil exports — supply gap widens">
+        </div>
+
+        <!-- REGION -->
+        <div class="form-group">
+            <label>📍 Region</label>
+            <input type="text" id="region" placeholder="e.g. Russia / Europe">
+        </div>
+
+        <!-- AFFECTED COMMODITIES -->
+        <div class="form-group">
+            <label>🛢️ Affected Commodities</label>
+            <input type="text" id="commodities" placeholder="e.g. Crude Oil, Natural Gas">
+        </div>
+
+        <!-- AFFECTED SECTOR -->
+        <div class="form-group">
+            <label>🏭 Affected Sector</label>
+            <select id="sector" multiple style="height: 160px;">
+                <option value="">-- Select Sector --</option>
+                <option value="Energy">⚡ Energy</option>
+                <option value="Auto">🚗 Auto</option>
+                <option value="Banking">🏦 Banking</option>
+                <option value="IT">💻 IT</option>
+                <option value="Pharma">💊 Pharma</option>
+                <option value="Metal">🔩 Metal</option>
+                <option value="FMCG">🛒 FMCG</option>
+                <option value="Realty">🏠 Realty</option>
+                <option value="Infrastructure">🏗️ Infrastructure</option>
+                <option value="Telecom">📡 Telecom</option>
+                <option value="Agriculture">🌾 Agriculture</option>
+                <option value="Global">🌍 Global</option>
+            </select>
+            <p style="font-size:11px; color:#aaaaaa; margin-top:5px;">
+                    💡 Hold Ctrl (Windows) or Cmd (Mac) to select multiple sectors
+            </p>        
+        </div>
+
+        <!-- KEY POINTS -->
+        <div class="form-group">
+            <label>🔑 Key Points</label>
+            <div class="keypoints-container" id="keypoints-container">
+                <div class="keypoint-row">
+                    <input type="text" placeholder="e.g. Export cap set at 500k barrels/day">
+                    <button class="remove-btn" onclick="removeKeypoint(this)">×</button>
+                </div>
+            </div>
+            <button class="add-keypoint-btn" onclick="addKeypoint()">+ Add Key Point</button>
+        </div>
+
+        <!-- MARKET IMPACT -->
+        <div class="form-group">
+            <label>📊 Market Impact</label>
+            <div class="impact-selector">
+                <button class="impact-btn" id="btn-bullish" onclick="selectImpact('bullish')">🟢 Bullish</button>
+                <button class="impact-btn" id="btn-bearish" onclick="selectImpact('bearish')">🔴 Bearish</button>
+                <button class="impact-btn" id="btn-neutral" onclick="selectImpact('neutral')">🟡 Neutral</button>
+            </div>
+        </div>
+
+        <!-- SOURCE -->
+        <div class="form-group">
+            <label>🔗 Source Name</label>
+            <input type="text" id="source-name" placeholder="e.g. Economic Times">
+        </div>
+
+        <div class="form-group">
+            <label>🔗 Source URL</label>
+            <input type="text" id="source-url" placeholder="e.g. https://economictimes.com/...">
+        </div>
+
+        <!-- SUBMIT -->
+        <button class="submit-btn" onclick="addNews()">➕ Add News to Dashboard</button>
+
+        <div class="success-msg" id="success-msg">
+            ✅ News added successfully! Check your dashboard.
+        </div>
+
+    </div>
+
+    <!-- EXISTING NEWS LIST -->
+    <div class="news-list-container">
+        <h2>📰 Manually Added News</h2>
+        <div id="news-list"></div>
+    </div>
+
+    <script>
+
+        // Currently selected impact
+        let selectedImpact = "";
+
+        // ─────────────────────────────────────────
+        // ADD KEY POINT ROW
+        // ─────────────────────────────────────────
+        function addKeypoint() {
+            const container = document.getElementById('keypoints-container');
+            const row = document.createElement('div');
+            row.className = 'keypoint-row';
+            row.innerHTML = `
+                <input type="text" placeholder="Add another key point...">
+                <button class="remove-btn" onclick="removeKeypoint(this)">×</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeKeypoint(btn) {
+            const container = document.getElementById('keypoints-container');
+            if (container.children.length > 1) {
+                btn.parentElement.remove();
+            }
+        }
+
+        // ─────────────────────────────────────────
+        // SELECT IMPACT
+        // ─────────────────────────────────────────
+        function selectImpact(impact) {
+            selectedImpact = impact;
+            document.getElementById('btn-bullish').className = 'impact-btn';
+            document.getElementById('btn-bearish').className = 'impact-btn';
+            document.getElementById('btn-neutral').className = 'impact-btn';
+            document.getElementById('btn-' + impact).className = 'impact-btn selected-' + impact;
+        }
+
+        // ─────────────────────────────────────────
+        // ADD NEWS
+        // ─────────────────────────────────────────
+        function addNews() {
+
+            // Get values
+            const headline   = document.getElementById('headline').value.trim();
+            const region     = document.getElementById('region').value.trim();
+            const commodities = document.getElementById('commodities').value.trim();
+            const sectorSelect = document.getElementById('sector');
+            const sector = Array.from(sectorSelect.selectedOptions).map(o => o.value).join(', ');
+            const sourceName = document.getElementById('source-name').value.trim();
+            const sourceUrl  = document.getElementById('source-url').value.trim();
+
+            // Get key points
+            const keypointInputs = document.querySelectorAll('#keypoints-container input');
+            const keypoints = [];
+            keypointInputs.forEach(input => {
+                if (input.value.trim()) {
+                    keypoints.push(input.value.trim());
+                }
+            });
+
+            // Validate
+            if (!headline) { alert('Please add a headline!'); return; }
+            if (!region)   { alert('Please add a region!'); return; }
+            if (keypoints.length === 0) { alert('Please add at least one key point!'); return; }
+            if (!selectedImpact) { alert('Please select market impact!'); return; }
+
+            // Build news object
+            const newsItem = {
+                id:           Date.now(),
+                news_type:    document.getElementById('news-type').value,
+                headline:     headline,
+                region:       region,
+                commodities:  commodities,
+                sector:       sector,
+                keypoints:    keypoints,
+                impact:       selectedImpact,
+                source_name:  sourceName,
+                source_url:   sourceUrl,
+                added_at:     new Date().toLocaleDateString('en-IN', {
+                                day: '2-digit', month: 'short', year: 'numeric'
+                              }),
+                manual:       true
+            };
+
+            // Save to localStorage
+            const existing = JSON.parse(localStorage.getItem('manual_news') || '[]');
+            existing.unshift(newsItem);
+            localStorage.setItem('manual_news', JSON.stringify(existing));
+
+            // Show success
+            document.getElementById('success-msg').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('success-msg').style.display = 'none';
+            }, 3000);
+
+            // Reset form
+            resetForm();
+
+            // Refresh list
+            renderNewsList();
+        }
+
+        // ─────────────────────────────────────────
+        // RESET FORM
+        // ─────────────────────────────────────────
+        function resetForm() {
+            document.getElementById('headline').value = '';
+            document.getElementById('region').value = '';
+            document.getElementById('commodities').value = '';
+            document.getElementById('sector').value = '';
+            document.getElementById('source-name').value = '';
+            document.getElementById('source-url').value = '';
+
+            const container = document.getElementById('keypoints-container');
+            container.innerHTML = `
+                <div class="keypoint-row">
+                    <input type="text" placeholder="e.g. Export cap set at 500k barrels/day">
+                    <button class="remove-btn" onclick="removeKeypoint(this)">×</button>
+                </div>
+            `;
+
+            selectedImpact = '';
+            document.getElementById('btn-bullish').className = 'impact-btn';
+            document.getElementById('btn-bearish').className = 'impact-btn';
+            document.getElementById('btn-neutral').className = 'impact-btn';
+        }
+
+        // ─────────────────────────────────────────
+        // RENDER NEWS LIST
+        // ─────────────────────────────────────────
+        function renderNewsList() {
+    const newsList = document.getElementById('news-list');
+    const news = JSON.parse(localStorage.getItem('manual_news') || '[]');
+
+    if (news.length === 0) {
+        newsList.innerHTML = '<p class="empty-msg">No manually added news yet.</p>';
+        return;
+    }
+
+    newsList.innerHTML = news.map(item => `
+        <div class="news-item">
+            <div class="news-item-content">
+                <h4>${item.headline}</h4>
+                <p>📍 ${item.region} &nbsp;|&nbsp; 📅 ${item.added_at}</p>
+                <p style="font-size:12px; color:#aaaaaa; margin-top:4px;">
+                    🏭 ${item.sector || 'No sector'} &nbsp;|&nbsp; 
+                    📌 ${item.news_type || 'No type'}
+                </p>
+                <span class="tag ${item.impact}">
+                    ${item.impact === 'bullish' ? '🟢 Bullish' : 
+                      item.impact === 'bearish' ? '🔴 Bearish' : '🟡 Neutral'}
+                </span>
+            </div>
+            <div style="display:flex; gap:8px; flex-shrink:0;">
+                <button class="delete-btn" 
+                    style="background-color:#1a2a3a; color:#4a9eff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px;"
+                    onclick="editNews(${item.id})">
+                    ✏️ Edit
+                </button>
+                <button class="delete-btn" onclick="deleteNews(${item.id})">
+                    🗑️ Delete
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+        // ─────────────────────────────────────────
+        // DELETE NEWS
+        // ─────────────────────────────────────────
+        function deleteNews(id) {
+            let news = JSON.parse(localStorage.getItem('manual_news') || '[]');
+            news = news.filter(item => item.id !== id);
+            localStorage.setItem('manual_news', JSON.stringify(news));
+            renderNewsList();
+        }
+        
+        // 
+        // EDIT NEWS (for simplicity, this just deletes the news and pre-fills the form)
+        //
+        function editNews(id) {
+    const news = JSON.parse(localStorage.getItem('manual_news') || '[]');
+    const item = news.find(n => n.id === id);
+    if (!item) return;
+
+    // Fill form with existing data
+    document.getElementById('news-type').value = item.news_type || '';
+    document.getElementById('headline').value = item.headline || '';
+    document.getElementById('region').value = item.region || '';
+    document.getElementById('commodities').value = item.commodities || '';
+    document.getElementById('source-name').value = item.source_name || '';
+    document.getElementById('source-url').value = item.source_url || '';
+
+    // Fill sectors
+    const sectorSelect = document.getElementById('sector');
+    const sectors = item.sector ? item.sector.split(', ') : [];
+    Array.from(sectorSelect.options).forEach(option => {
+        option.selected = sectors.includes(option.value);
+    });
+
+    // Fill key points
+    const container = document.getElementById('keypoints-container');
+    container.innerHTML = '';
+    (item.keypoints || ['']).forEach(point => {
+        const row = document.createElement('div');
+        row.className = 'keypoint-row';
+        row.innerHTML = `
+            <input type="text" value="${point}" placeholder="Add key point...">
+            <button class="remove-btn" onclick="removeKeypoint(this)">×</button>
+        `;
+        container.appendChild(row);
+    });
+
+    // Select impact
+    selectImpact(item.impact || '');
+
+    // Delete old entry so it gets replaced when saved
+    deleteNews(id);
+
+    // Scroll to top of form
+    document.getElementById('headline').scrollIntoView({ behavior: 'smooth' });
+
+    // Show message
+    document.getElementById('success-msg').style.display = 'block';
+    document.getElementById('success-msg').style.backgroundColor = '#1a2a3a';
+    document.getElementById('success-msg').style.borderColor = '#4a9eff';
+    document.getElementById('success-msg').style.color = '#4a9eff';
+    document.getElementById('success-msg').innerHTML = '✏️ Editing news — make changes and click Add News to save!';
+}
+    // ─────────────────────────────────────────
+        // RUN ON PAGE LOAD
+        // ─────────────────────────────────────────
+
+        window.onload = function() {
+            renderNewsList();
+        }
+
+    </script>
+
+</body>
+</html>

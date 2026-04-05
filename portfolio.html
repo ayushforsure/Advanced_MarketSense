@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio — MarketSense</title>
+    <style>
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-content { padding: 20px; }
+
+        /* NAV LINKS */
+        .nav-link {
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background-color: #2a2a2a;
+            color: #f0b429;
+        }
+
+        .nav-link.active-page {
+            background-color: #2a1f00;
+            color: #f0b429;
+        }
+
+        /* PAGE TITLE */
+        .page-title {
+            font-size: 24px;
+            color: #f0b429;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #aaaaaa;
+            margin-bottom: 25px;
+        }
+
+        /* ─────────────────────────────────────
+        SEARCH BOX
+        Where user types company name to add
+        ───────────────────────────────────── */
+        .search-container {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .search-container h2 {
+            font-size: 16px;
+            color: #f0b429;
+            margin-bottom: 15px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        /* Search input + button in a row */
+        .search-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            background-color: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 10px 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #f0b429;
+        }
+
+        .search-btn {
+            background-color: #f0b429;
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #d4a020;
+        }
+
+        /* Search results dropdown */
+        .search-results {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .search-result-item {
+            background-color: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .search-result-item:hover {
+            border-color: #f0b429;
+        }
+
+        .search-result-item h4 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+
+        .search-result-item p {
+            font-size: 12px;
+            color: #aaaaaa;
+        }
+
+        .add-stock-btn {
+            background-color: #1a3a1a;
+            color: #4caf50;
+            border: 1px solid #4caf50;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .add-stock-btn:hover {
+            background-color: #4caf50;
+            color: #000000;
+        }
+
+        /* ─────────────────────────────────────
+        MY STOCKS SECTION
+        Shows all stocks user has added
+        ───────────────────────────────────── */
+        .my-stocks-container {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .my-stocks-container h2 {
+            font-size: 16px;
+            color: #f0b429;
+            margin-bottom: 15px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        /* Stock chips — small pill shaped tags */
+        .stocks-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stock-chip {
+            background-color: #0f1a2a;
+            border: 1px solid #1a3a5a;
+            border-radius: 20px;
+            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #4a9eff;
+        }
+
+        /* X button inside chip to remove stock */
+        .remove-stock {
+            background: none;
+            border: none;
+            color: #aaaaaa;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .remove-stock:hover {
+            color: #f44336;
+        }
+
+        .empty-portfolio-msg {
+            color: #aaaaaa;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ─────────────────────────────────────
+        SECTION TITLE
+        ───────────────────────────────────── */
+        .section-title {
+            font-size: 18px;
+            color: #f0b429;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        /* ─────────────────────────────────────
+        NEWS CARDS
+        ───────────────────────────────────── */
+        .news-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .news-card h3 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .news-meta {
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 10px;
+        }
+
+        .news-meta span { margin-right: 15px; }
+
+        .key-points-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #f0b429;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card ul {
+            padding-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        .news-card ul li {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        /* Affected stocks badge inside news card */
+        .affected-stocks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .affected-stock-badge {
+            background-color: #0f1a2a;
+            border: 1px solid #1a3a5a;
+            color: #4a9eff;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bullish { background-color: #1a3a1a; color: #4caf50; }
+        .bearish { background-color: #3a1a1a; color: #f44336; }
+        .neutral { background-color: #2a2a1a; color: #f0b429; }
+
+        .card-links {
+            margin-top: 10px;
+            font-size: 13px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card-links a {
+            color: #f0b429;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card-links a:hover { text-decoration: underline; }
+
+        /* Empty news message */
+        .empty-msg {
+            color: #aaaaaa;
+            font-size: 14px;
+            padding: 30px;
+            text-align: center;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        /* Stats bar at top of news feed */
+        .news-stats {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .news-stats span { color: #aaaaaa; }
+        .news-stats strong { color: #ffffff; }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav style="
+        background-color: #141414;
+        border-bottom: 1px solid #333;
+        padding: 0 20px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 55px;
+    ">
+        <a href="index.html" style="
+            color: #f0b429;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        ">📊 MarketSense</a>
+
+        <div style="display: flex; gap: 5px; align-items: center;">
+            <a href="index.html" class="nav-link">🌍 Geo News</a>
+            <a href="index.html#commodities-section" class="nav-link">🥇 Commodities</a>
+            <a href="sectors.html" class="nav-link">🏭 Sectors</a>
+            <a href="impact.html" class="nav-link">📊 Impact</a>
+            <a href="company.html" class="nav-link">🏢 Companies</a>
+            <a href="portfolio.html" class="nav-link active-page">💼 Portfolio</a>
+            <a href="admin.html" class="nav-link" style="color:#aaaaaa;">⚙️ Admin</a>
+        </div>
+    </nav>
+
+    <div class="page-content">
+
+        <h1 class="page-title">💼 My Portfolio</h1>
+        <p class="page-subtitle">Add your stocks and get personalised market news</p>
+
+        <!-- ─────────────────────────────────────
+        SEARCH AND ADD STOCKS
+        User types company name
+        Results show below
+        Click + to add to portfolio
+        ───────────────────────────────────── -->
+        <div class="search-container">
+            <h2>🔍 Add Stocks To Portfolio</h2>
+            <div class="search-row">
+                <input
+                    type="text"
+                    id="stock-search"
+                    class="search-input"
+                    placeholder="Search company... e.g. Reliance, HDFC, TCS"
+                    oninput="searchStocks(this.value)"
+                >
+                <button class="search-btn" onclick="searchStocks(document.getElementById('stock-search').value)">
+                    Search
+                </button>
+            </div>
+
+            <!-- Search results appear here -->
+            <div class="search-results" id="search-results"></div>
+        </div>
+
+        <!-- ─────────────────────────────────────
+        MY STOCKS LIST
+        Shows all stocks user has added
+        Each has an X to remove
+        ───────────────────────────────────── -->
+        <div class="my-stocks-container">
+            <h2>📊 My Stocks</h2>
+            <div class="stocks-list" id="stocks-list">
+                <p class="empty-portfolio-msg">
+                    No stocks added yet. Search above to add your first stock!
+                </p>
+            </div>
+        </div>
+
+        <!-- ─────────────────────────────────────
+        PERSONALISED NEWS FEED
+        Only shows news relevant to
+        user's portfolio stocks
+        ───────────────────────────────────── -->
+        <div class="section-title">📰 News Affecting Your Portfolio</div>
+
+        <div id="portfolio-news-container">
+            <div class="empty-msg">
+                Add stocks to your portfolio above to see personalised news here.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- load_news.js has detectCompanies function -->
+    <script src="database.js"></script>
+
+    <script>
+
+const allCompanies = masterCompanyDatabase;
+
+        // ─────────────────────────────────────────
+        // LOAD PORTFOLIO FROM localStorage
+        // Returns array of company IDs user saved
+        // ─────────────────────────────────────────
+
+        function loadPortfolio() {
+            return JSON.parse(localStorage.getItem('portfolio_stocks') || '[]');
+        }
+
+        // ─────────────────────────────────────────
+        // SAVE PORTFOLIO TO localStorage
+        // ─────────────────────────────────────────
+
+        function savePortfolio(stocks) {
+            localStorage.setItem('portfolio_stocks', JSON.stringify(stocks));
+        }
+
+        // ─────────────────────────────────────────
+        // SEARCH STOCKS
+        // Filters allCompanies by what user typed
+        // Shows results below search box
+        // ─────────────────────────────────────────
+
+        function searchStocks(query) {
+            const resultsDiv = document.getElementById('search-results');
+
+            // Hide results if query is empty
+            if (!query || query.trim().length < 2) {
+                resultsDiv.style.display = 'none';
+                resultsDiv.innerHTML = '';
+                return;
+            }
+
+            const q = query.toLowerCase();
+
+            // Filter companies that match query
+            // Checks company name, id, and NSE symbol
+            const matches = allCompanies.filter(c =>
+                c.name.toLowerCase().includes(q) ||
+                c.id.toLowerCase().includes(q) ||
+                c.nse.toLowerCase().includes(q)
+            );
+
+            // Show results div
+            resultsDiv.style.display = 'block';
+
+            if (matches.length === 0) {
+                resultsDiv.innerHTML = '<p style="color:#aaaaaa; font-size:13px; padding:10px;">No companies found. Try a different name.</p>';
+                return;
+            }
+
+            // Build result items
+            resultsDiv.innerHTML = matches.slice(0, 6).map(c => `
+                <div class="search-result-item">
+                    <div>
+                        <h4>${c.name}</h4>
+                        <p>🏭 ${c.sector} &nbsp;|&nbsp; NSE: ${c.nse}</p>
+                    </div>
+                    <button class="add-stock-btn" onclick="addStock('${c.id}')">
+                        + Add
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ─────────────────────────────────────────
+        // ADD STOCK TO PORTFOLIO
+        // Saves to localStorage
+        // Refreshes stocks list and news feed
+        // ─────────────────────────────────────────
+
+        function addStock(companyId) {
+            const portfolio = loadPortfolio();
+
+            // Don't add duplicates
+            if (portfolio.includes(companyId)) {
+                alert('This stock is already in your portfolio!');
+                return;
+            }
+
+            // Add to portfolio
+            portfolio.push(companyId);
+            savePortfolio(portfolio);
+
+            // Clear search
+            document.getElementById('stock-search').value = '';
+            document.getElementById('search-results').style.display = 'none';
+            document.getElementById('search-results').innerHTML = '';
+
+            // Refresh UI
+            renderStocksList();
+            loadPortfolioNews();
+        }
+
+        // ─────────────────────────────────────────
+        // REMOVE STOCK FROM PORTFOLIO
+        // ─────────────────────────────────────────
+
+        function removeStock(companyId) {
+            let portfolio = loadPortfolio();
+            portfolio = portfolio.filter(id => id !== companyId);
+            savePortfolio(portfolio);
+
+            // Refresh UI
+            renderStocksList();
+            loadPortfolioNews();
+        }
+
+        // ─────────────────────────────────────────
+        // RENDER STOCKS LIST
+        // Shows all portfolio stocks as chips
+        // ─────────────────────────────────────────
+
+        function renderStocksList() {
+            const portfolio = loadPortfolio();
+            const container = document.getElementById('stocks-list');
+
+            if (portfolio.length === 0) {
+                container.innerHTML = '<p class="empty-portfolio-msg">No stocks added yet. Search above to add your first stock!</p>';
+                return;
+            }
+
+            container.innerHTML = portfolio.map(id => {
+                // Find company details
+                const company = allCompanies.find(c => c.id === id);
+                if (!company) return '';
+
+                return `
+                    <div class="stock-chip">
+                        <span>🏢 ${company.name}</span>
+                        <span style="font-size:11px; color:#aaaaaa;">${company.nse}</span>
+                        <button class="remove-stock" onclick="removeStock('${id}')" title="Remove">×</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ─────────────────────────────────────────
+        // LOAD PORTFOLIO NEWS
+        // Reads news_data.json
+        // Filters only news affecting user's stocks
+        // Shows personalised feed
+        // ─────────────────────────────────────────
+
+        async function loadPortfolioNews() {
+            const portfolio = loadPortfolio();
+            const container = document.getElementById('portfolio-news-container');
+
+            // No stocks — show prompt
+            if (portfolio.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-msg">
+                        Add stocks to your portfolio above to see personalised news here.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '<div class="empty-msg">Loading your personalised news...</div>';
+
+            try {
+                const response = await fetch('./news_data.json');
+                const newsData = await response.json();
+
+                // Filter news that mentions ANY of user's stocks
+                const portfolioNews = [];
+
+                newsData.forEach(item => {
+                    // detectCompanies from load_news.js
+                    const detected = detectCompanies(item.title, item.summary);
+
+                    // Find which of USER'S stocks are mentioned
+                    const matchedStocks = detected.filter(c =>
+                        portfolio.includes(c.id)
+                    );
+
+                    // If any match — add to feed with matched stocks info
+                    if (matchedStocks.length > 0) {
+                        portfolioNews.push({
+                            ...item,
+                            matchedStocks: matchedStocks
+                        });
+                    }
+                });
+
+                // Show stats
+                const bullish = portfolioNews.filter(n =>
+                    n.title.toLowerCase().includes('rise') ||
+                    n.title.toLowerCase().includes('gain') ||
+                    n.title.toLowerCase().includes('up') ||
+                    n.title.toLowerCase().includes('boost')
+                ).length;
+
+                // Build news feed
+                container.innerHTML = '';
+
+                // Stats bar
+                container.innerHTML += `
+                    <div class="news-stats">
+                        <span>📰 <strong>${portfolioNews.length}</strong> articles affecting your portfolio</span>
+                        <span>🏢 <strong>${portfolio.length}</strong> stocks tracked</span>
+                        <span style="color:#4caf50;">🟢 <strong>${bullish}</strong> positive signals</span>
+                    </div>
+                `;
+
+                if (portfolioNews.length === 0) {
+                    container.innerHTML += `
+                        <div class="empty-msg">
+                            No news found for your stocks right now.<br>
+                            <span style="font-size:12px;">Run fetch_news.py to get fresh news.</span>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Build cards
+                portfolioNews.forEach(item => {
+
+    const affectedBadges = item.matchedStocks
+        .map(c => `<span class="affected-stock-badge">🏢 ${c.name}</span>`)
+        .join('');
+
+    // ─────────────────────────────────────
+    // Smart impact detection from title
+    // When AI credits added — replace this
+    // function with Claude API call
+    // ─────────────────────────────────────
+    const impact = detectImpactFromTitle(item.title, item.summary);
+
+    container.innerHTML += `
+        <div class="news-card">
+            <h3>${item.title}</h3>
+            <div class="news-meta">
+                <span>📰 ${item.source}</span>
+                <span>📅 ${item.fetched_at}</span>
+            </div>
+            <div class="affected-stocks">
+                ${affectedBadges}
+            </div>
+            <div class="key-points-title">🔑 Key Points</div>
+            <ul>
+                ${splitIntoPoints(item.summary)}
+            </ul>
+            <span class="tag ${impact.class}">${impact.label}</span>
+            <div class="card-links">
+                <a href="impact.html?id=${item.id}">📊 View Impact →</a>
+                ${item.link ? `<a href="${item.link}" target="_blank">🔗 ${item.source}</a>` : ''}
+            </div>
+        </div>
+    `;
+});
+
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="empty-msg">
+                        Could not load news.<br>
+                        <span style="font-size:12px;">Make sure news_data.json exists — run fetch_news.py first.</span>
+                    </div>
+                `;
+            }
+        }
+    
+        // ─────────────────────────────────────────
+
+        // ─────────────────────────────────────────
+
+        // ─────────────────────────────────────────
+        // RUN ON PAGE LOAD
+        // ─────────────────────────────────────────
+
+        window.onload = function() {
+            renderStocksList();
+            loadPortfolioNews();
+        }
+
+    </script>
+
+</body>
+</html>

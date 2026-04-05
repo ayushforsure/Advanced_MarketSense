@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market News Dashboard</title>
+    
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        /* NAV LINKS */
+.nav-link {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background-color: #2a2a2a;
+    color: #f0b429;
+}
+
+        /* HEADER */
+        .header {
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #f0b429;
+        }
+
+        .header p {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .header a {
+            color: #f0b429;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid #f0b429;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        .header a:hover {
+            background-color: #f0b429;
+            color: #000000;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 20px;
+            color: #f0b429;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f0b429;
+            padding-left: 10px;
+        }
+
+        /* NEWS CARD */
+        .news-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .news-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .news-meta {
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 12px;
+        }
+
+        .news-meta span {
+            margin-right: 15px;
+        }
+
+        .key-points-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #f0b429;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card ul {
+            padding-left: 18px;
+            margin-bottom: 12px;
+        }
+
+        .news-card ul li {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        .news-card ul li strong {
+            color: #ffffff;
+        }
+
+        /* TAGS */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .bullish {
+            background-color: #1a3a1a;
+            color: #4caf50;
+        }
+
+        .bearish {
+            background-color: #3a1a1a;
+            color: #f44336;
+        }
+
+        .neutral {
+            background-color: #2a2a1a;
+            color: #f0b429;
+        }
+
+        /* CARD LINKS */
+        .card-links {
+            margin-top: 12px;
+            font-size: 13px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 12px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card-links a {
+            color: #f0b429;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* COMMODITY CARD */
+        .commodity-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: border 0.3s ease;
+        }
+
+        .commodity-card.highlighted {
+            border: 1px solid #f0b429;
+            background-color: #1f1a0f;
+        }
+
+        .commodity-card h3 {
+            font-size: 17px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .commodity-card ul {
+            padding-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        .commodity-card ul li {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 5px;
+        }
+
+        /* EMPTY MESSAGE */
+        .empty-msg {
+            color: #aaaaaa;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+<nav style="
+    background-color: #141414;
+    border-bottom: 1px solid #333;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 55px;
+">
+    <!-- LOGO -->
+    <a href="index.html" style="
+        color: #f0b429;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    ">📊 MarketSense</a>
+
+    <!-- NAV LINKS -->
+    <div style="display: flex; gap: 5px; align-items: center;">
+
+        <a href="index.html" class="nav-link">🌍 Geo News</a>
+        <a href="index.html#commodities-section" class="nav-link">🥇 Commodities</a>
+        <a href="sectors.html" class="nav-link">🏭 Sectors</a>
+        <a href="impact.html" class="nav-link">📊 Impact</a>
+        <a href="company.html" class="nav-link">🏢 Companies</a>
+        <a href="portfolio.html" class="nav-link">💼 Portfolio</a>
+        <a href="admin.html" class="nav-link" style="color:#aaaaaa;">⚙️ Admin</a>
+
+    </div>
+</nav>
+
+   <!-- GEOPOLITICAL SECTION -->
+<div class="section-title">🌍 Geopolitical News</div>
+<div id="geopolitical-container"></div>
+
+<!-- COMMODITIES SECTION -->
+<div class="section-title" id="commodities-section">🥇 Commodities</div>
+<div id="commodities-container"></div>
+
+<!-- Hidden sector container -->
+<div id="sector-container" style="display:none;"></div>
+    <script src="database.js"></script>
+    <script src="load_news.js"></script>
+    <script>
+
+        // ─────────────────────────────────────────
+        // LOAD MANUAL NEWS INTO CORRECT SECTIONS
+        // ─────────────────────────────────────────
+
+        function loadManualNews() {
+            const news = JSON.parse(localStorage.getItem('manual_news') || '[]');
+
+            news.forEach(item => {
+                const card = buildNewsCard(item);
+
+                if (item.news_type === 'geopolitical') {
+                    document.getElementById('geopolitical-container')
+                        .insertAdjacentHTML('afterbegin', card);
+
+                } else if (item.news_type === 'commodity') {
+                    document.getElementById('commodities-container')
+                        .insertAdjacentHTML('afterbegin', card);
+
+                } else if (item.news_type === 'sector') {
+                    const container = document.getElementById('sector-container');
+                    const emptyMsg = container.querySelector('p');
+                    if (emptyMsg) emptyMsg.remove();
+                    container.insertAdjacentHTML('afterbegin', card);
+                }
+            });
+        }
+
+        // ─────────────────────────────────────────
+        // BUILD NEWS CARD
+        // ─────────────────────────────────────────
+
+        function buildNewsCard(item) {
+            const impactLabel =
+                item.impact === 'bullish' ? '🟢 Bullish' :
+                item.impact === 'bearish' ? '🔴 Bearish' : '🟡 Neutral';
+
+            const keyPointsHtml = item.keypoints
+                .map(p => `<li>${p}</li>`)
+                .join('');
+
+            const commoditiesLink = item.commodities
+    ? `<a href="#" onclick="scrollToCommodities(['${item.commodities.toLowerCase().replace(/,\s*/g, "','")}']); return false;">🛢️ Affected Commodities →</a>`
+    : '';
+
+            const sourceLink = item.source_url
+                ? `<a href="${item.source_url}" target="_blank">🔗 ${item.source_name || 'Source'}</a>`
+                : '';
+
+            const sectorBadge = item.sector
+                ? `<span>🏭 ${item.sector}</span>`
+                : '';
+
+            return `
+                <div class="news-card">
+                    <h3>${item.headline}</h3>
+                    <div class="news-meta">
+                        <span>📍 ${item.region}</span>
+                        <span>📅 ${item.added_at}</span>
+                        ${sectorBadge}
+                    </div>
+                    <div class="key-points-title">🔑 Key Points</div>
+                    <ul>${keyPointsHtml}</ul>
+                    <span class="tag ${item.impact}">${impactLabel}</span>
+                    <div class="card-links">
+                        ${commoditiesLink}
+                        <a href="impact.html?id=${item.id}">📊 View Impact →</a>
+                        ${sourceLink}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ─────────────────────────────────────────
+        // SMOOTH SCROLL TO COMMODITIES
+        // ─────────────────────────────────────────
+
+        function scrollToCommodities(commodityIds) {
+    document.querySelectorAll('.commodity-card').forEach(function(card) {
+        card.classList.remove('highlighted');
+    });
+
+    var container = document.getElementById('commodities-container');
+
+    // Clean each id — lowercase, replace spaces with hyphens
+    var cleanIds = commodityIds.map(function(id) {
+        return id.trim().toLowerCase().replace(/\s+/g, '-');
+    });
+
+    cleanIds.reverse().forEach(function(id) {
+        var card = document.getElementById(id);
+        if (card) {
+            container.prepend(card);
+            card.classList.add('highlighted');
+        }
+    });
+
+    document.getElementById('commodities-section').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+        // ─────────────────────────────────────────
+        // RUN ON PAGE LOAD
+        // ─────────────────────────────────────────
+
+        window.onload = async function() {
+            loadManualNews();
+            await loadFetchedNews();
+        }
+
+    </script>
+
+</body>
+</html>

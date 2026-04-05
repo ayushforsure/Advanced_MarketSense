@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sector News — MarketSense</title>
+    <style>
+
+        /* ─────────────────────────────────────
+        * { } means — apply these styles to
+        EVERY element on the page
+        box-sizing: border-box means padding
+        doesn't add extra width to elements
+        ───────────────────────────────────── */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Base page styles */
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ─────────────────────────────────────
+        .page-content — adds padding around
+        everything BELOW the nav bar
+        top: 20px so content doesn't hide
+        behind sticky nav
+        ───────────────────────────────────── */
+        .page-content {
+            padding: 20px;
+        }
+
+        /* Page heading */
+        .page-title {
+            font-size: 24px;
+            color: #f0b429;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #aaaaaa;
+            margin-bottom: 25px;
+        }
+
+        /* ─────────────────────────────────────
+        SECTOR TABS
+        display: flex — puts tabs in a row
+        flex-wrap: wrap — tabs wrap to next
+        line on small screens (mobile friendly)
+        gap: 10px — space between each tab
+        ───────────────────────────────────── */
+        .sector-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* ─────────────────────────────────────
+        Each sector tab button
+        cursor: pointer — shows hand cursor
+        transition — smooth hover animation
+        ───────────────────────────────────── */
+        .sector-tab {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 10px 18px;
+            color: #cccccc;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sector-tab:hover {
+            border-color: #f0b429;
+            color: #f0b429;
+        }
+
+        /* ─────────────────────────────────────
+        .active class is added by JavaScript
+        when user clicks a tab
+        This is how the selected tab looks
+        different from others
+        ───────────────────────────────────── */
+        .sector-tab.active {
+            background-color: #2a1f00;
+            border-color: #f0b429;
+            color: #f0b429;
+            font-weight: bold;
+        }
+
+        /* ─────────────────────────────────────
+        SECTOR CONTENT PANELS
+        Each sector has its own panel
+        display: none — hidden by default
+        JavaScript shows the active one
+        ───────────────────────────────────── */
+        .sector-panel {
+            display: none;
+        }
+
+        /* Only the active panel is visible */
+        .sector-panel.active {
+            display: block;
+        }
+
+        /* Sector panel heading */
+        .sector-heading {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .sector-description {
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        /* ─────────────────────────────────────
+        NEWS CARD
+        Each news item inside a sector
+        ───────────────────────────────────── */
+        .news-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .news-card h3 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .news-meta {
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 10px;
+        }
+
+        .news-meta span {
+            margin-right: 15px;
+        }
+
+        .key-points-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #f0b429;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card ul {
+            padding-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        .news-card ul li {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        /* ─────────────────────────────────────
+        TAGS — Bullish / Bearish / Neutral
+        display: inline-block — sits next to
+        other elements on same line
+        border-radius: 20px — pill shape
+        ───────────────────────────────────── */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bullish { background-color: #1a3a1a; color: #4caf50; }
+        .bearish { background-color: #3a1a1a; color: #f44336; }
+        .neutral { background-color: #2a2a1a; color: #f0b429; }
+
+        /* Card links at bottom */
+        .card-links {
+            margin-top: 10px;
+            font-size: 13px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card-links a {
+            color: #f0b429;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* ─────────────────────────────────────
+        COMPANY TAGS inside sector
+        Shows which companies are affected
+        ───────────────────────────────────── */
+        .company-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .company-tag {
+            background-color: #0f1a2a;
+            border: 1px solid #1a3a5a;
+            color: #4a9eff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .company-tag:hover {
+            background-color: #1a3a5a;
+        }
+
+        /* Empty state message */
+        .empty-msg {
+            color: #aaaaaa;
+            font-size: 14px;
+            padding: 20px;
+            text-align: center;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        /* NAV LINKS */
+        .nav-link {
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background-color: #2a2a2a;
+            color: #f0b429;
+        }
+
+        .nav-link.active-page {
+            background-color: #2a1f00;
+            color: #f0b429;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ─────────────────────────────────────
+    NAVIGATION BAR
+    position: sticky keeps it at top
+    z-index: 1000 keeps it above everything
+    ───────────────────────────────────── -->
+    <nav style="
+        background-color: #141414;
+        border-bottom: 1px solid #333;
+        padding: 0 20px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 55px;
+    ">
+        <a href="index.html" style="
+            color: #f0b429;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        ">📊 MarketSense</a>
+
+        <div style="display: flex; gap: 5px; align-items: center;">
+            <a href="index.html" class="nav-link">🌍 Geo News</a>
+            <a href="index.html#commodities-section" class="nav-link">🥇 Commodities</a>
+            <a href="sectors.html" class="nav-link active-page">🏭 Sectors</a>
+            <a href="impact.html" class="nav-link">📊 Impact</a>
+            <a href="company.html" class="nav-link">🏢 Companies</a>
+            <a href="portfolio.html" class="nav-link">💼 Portfolio</a>   
+            <a href="admin.html" class="nav-link" style="color:#aaaaaa;">⚙️ Admin</a>
+        </div>
+    </nav>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <h1 class="page-title">🏭 Sector News</h1>
+        <p class="page-subtitle">Browse all market news organized by sector</p>
+
+        <!-- ─────────────────────────────────────
+        SECTOR TABS
+        onclick="showSector('energy')" — when
+        clicked, JavaScript function runs and
+        shows that sector's news panel
+        ───────────────────────────────────── -->
+        <div class="sector-tabs">
+            <button class="sector-tab active"      onclick="showSector('energy',this)">⚡ Energy</button>
+            <button class="sector-tab"             onclick="showSector('auto',this)">🚗 Auto</button>
+            <button class="sector-tab"             onclick="showSector('banking',this)">🏦 Banking</button>
+            <button class="sector-tab"             onclick="showSector('it',this)">💻 IT</button>
+            <button class="sector-tab"             onclick="showSector('pharma',this)">💊 Pharma</button>
+            <button class="sector-tab"             onclick="showSector('metal',this)">🔩 Metal</button>
+            <button class="sector-tab"             onclick="showSector('fmcg',this)">🛒 FMCG</button>
+            <button class="sector-tab"             onclick="showSector('realty',this)">🏠 Realty</button>
+            <button class="sector-tab"             onclick="showSector('telecom',this)">📡 Telecom</button>
+            <button class="sector-tab"             onclick="showSector('agriculture',this)">🌾 Agriculture</button>
+        </div>
+
+        <!-- ─────────────────────────────────────
+        ENERGY SECTOR PANEL
+        id="panel-energy" — JavaScript uses
+        this id to show/hide this panel
+        ───────────────────────────────────── -->
+        <div class="sector-panel active" id="panel-energy">
+            <h2 class="sector-heading">⚡ Energy Sector</h2>
+            <p class="sector-description">
+                Covers oil & gas companies, power generation, renewable energy.
+                Key companies: Reliance, ONGC, BPCL, HPCL, IOC, NTPC, Power Grid.
+            </p>
+
+            <div class="news-card">
+                <h3>Russia oil cap boosts Indian energy companies significantly</h3>
+                <div class="news-meta">
+                    <span>📰 Economic Times</span>
+                    <span>📅 25 Mar 2026</span>
+                </div>
+                <div class="company-tags">
+                    <a href="company.html?name=reliance" class="company-tag">🏢 Reliance</a>
+                    <a href="company.html?name=ongc" class="company-tag">🏢 ONGC</a>
+                    <a href="company.html?name=oil-india" class="company-tag">🏢 Oil India</a>
+                </div>
+                <div class="key-points-title">🔑 Key Points</div>
+                <ul>
+                    <li>Russian export cap creating supply gap benefiting Indian refiners</li>
+                    <li>Reliance Jamnagar refinery operating at full capacity</li>
+                    <li>ONGC domestic production becoming more profitable</li>
+                </ul>
+                <span class="tag bullish">🟢 Bullish</span>
+                <div class="card-links">
+                    <a href="impact.html">📊 View Full Impact →</a>
+                    <a href="#">🔗 Economic Times</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <h3>NTPC green energy capacity target revised upward to 60GW</h3>
+                <div class="news-meta">
+                    <span>📰 Mint</span>
+                    <span>📅 24 Mar 2026</span>
+                </div>
+                <div class="company-tags">
+                    <a href="company.html?name=ntpc" class="company-tag">🏢 NTPC</a>
+                    <a href="company.html?name=power-grid" class="company-tag">🏢 Power Grid</a>
+                </div>
+                <div class="key-points-title">🔑 Key Points</div>
+                <ul>
+                    <li>NTPC revises renewable energy target from 50GW to 60GW by 2032</li>
+                    <li>Solar and wind projects worth ₹2 lakh crore in pipeline</li>
+                    <li>Government backing strengthens long term outlook</li>
+                </ul>
+                <span class="tag bullish">🟢 Bullish</span>
+                <div class="card-links">
+                    <a href="impact.html">📊 View Full Impact →</a>
+                    <a href="#">🔗 Mint</a>
+                </div>
+            </div>
+
+            <!-- Manual news from admin loads here -->
+            <div id="energy-manual-news"></div>
+
+        </div>
+
+        <!-- AUTO SECTOR PANEL -->
+        <div class="sector-panel" id="panel-auto">
+            <h2 class="sector-heading">🚗 Auto Sector</h2>
+            <p class="sector-description">
+                Covers automobile manufacturers, auto ancillaries, EV companies.
+                Key companies: Maruti, Tata Motors, Mahindra, Bajaj Auto, Hero MotoCorp.
+            </p>
+
+            <div class="news-card">
+                <h3>Rising oil prices may dampen auto demand in short term</h3>
+                <div class="news-meta">
+                    <span>📰 Moneycontrol</span>
+                    <span>📅 25 Mar 2026</span>
+                </div>
+                <div class="company-tags">
+                    <a href="company.html?name=maruti" class="company-tag">🏢 Maruti</a>
+                    <a href="company.html?name=tata-motors" class="company-tag">🏢 Tata Motors</a>
+                    <a href="company.html?name=mahindra" class="company-tag">🏢 Mahindra</a>
+                </div>
+                <div class="key-points-title">🔑 Key Points</div>
+                <ul>
+                    <li>Higher fuel costs reducing consumer interest in petrol vehicles</li>
+                    <li>EV segment seeing increased inquiries as alternative</li>
+                    <li>Rural market most sensitive to fuel price changes</li>
+                </ul>
+                <span class="tag bearish">🔴 Bearish</span>
+                <div class="card-links">
+                    <a href="impact.html">📊 View Full Impact →</a>
+                    <a href="#">🔗 Moneycontrol</a>
+                </div>
+            </div>
+
+            <div id="auto-manual-news"></div>
+        </div>
+
+        <!-- BANKING SECTOR PANEL -->
+        <div class="sector-panel" id="panel-banking">
+            <h2 class="sector-heading">🏦 Banking Sector</h2>
+            <p class="sector-description">
+                Covers banks, NBFCs, insurance, financial services.
+                Key companies: HDFC, ICICI, SBI, Axis Bank, Kotak, Bajaj Finance.
+            </p>
+
+            <div class="news-card">
+                <h3>RBI holds repo rate steady — banking sector outlook stable</h3>
+                <div class="news-meta">
+                    <span>📰 Economic Times</span>
+                    <span>📅 25 Mar 2026</span>
+                </div>
+                <div class="company-tags">
+                    <a href="company.html?name=hdfc-bank" class="company-tag">🏢 HDFC Bank</a>
+                    <a href="company.html?name=icici-bank" class="company-tag">🏢 ICICI Bank</a>
+                    <a href="company.html?name=sbi" class="company-tag">🏢 SBI</a>
+                </div>
+                <div class="key-points-title">🔑 Key Points</div>
+                <ul>
+                    <li>RBI keeps repo rate unchanged at 6.5% for 7th consecutive time</li>
+                    <li>Credit growth remains strong at 16% year on year</li>
+                    <li>NPA levels at decade low — sector fundamentals strong</li>
+                </ul>
+                <span class="tag neutral">🟡 Neutral</span>
+                <div class="card-links">
+                    <a href="impact.html">📊 View Full Impact →</a>
+                    <a href="#">🔗 Economic Times</a>
+                </div>
+            </div>
+
+            <div id="banking-manual-news"></div>
+        </div>
+
+        <!-- IT SECTOR PANEL -->
+        <div class="sector-panel" id="panel-it">
+            <h2 class="sector-heading">💻 IT Sector</h2>
+            <p class="sector-description">
+                Covers software companies, IT services, tech startups.
+                Key companies: TCS, Infosys, Wipro, HCL Tech, Tech Mahindra.
+            </p>
+
+            <div class="news-card">
+                <h3>US tech spending recovery boosting Indian IT order books</h3>
+                <div class="news-meta">
+                    <span>📰 Mint</span>
+                    <span>📅 25 Mar 2026</span>
+                </div>
+                <div class="company-tags">
+                    <a href="company.html?name=tcs" class="company-tag">🏢 TCS</a>
+                    <a href="company.html?name=infosys" class="company-tag">🏢 Infosys</a>
+                    <a href="company.html?name=wipro" class="company-tag">🏢 Wipro</a>
+                </div>
+                <div class="key-points-title">🔑 Key Points</div>
+                <ul>
+                    <li>US clients resuming large IT transformation projects</li>
+                    <li>AI related deals growing 40% quarter on quarter</li>
+                    <li>Hiring picking up after 18 months of slowdown</li>
+                </ul>
+                <span class="tag bullish">🟢 Bullish</span>
+                <div class="card-links">
+                    <a href="impact.html">📊 View Full Impact →</a>
+                    <a href="#">🔗 Mint</a>
+                </div>
+            </div>
+
+            <div id="it-manual-news"></div>
+        </div>
+
+        <!-- PHARMA SECTOR PANEL -->
+        <div class="sector-panel" id="panel-pharma">
+            <h2 class="sector-heading">💊 Pharma Sector</h2>
+            <p class="sector-description">
+                Covers pharmaceutical companies, hospitals, healthcare.
+                Key companies: Sun Pharma, Dr Reddy, Cipla, Divis, Apollo Hospitals.
+            </p>
+            <div class="empty-msg">📰 No pharma news today. Check back soon.</div>
+            <div id="pharma-manual-news"></div>
+        </div>
+
+        <!-- METAL SECTOR PANEL -->
+        <div class="sector-panel" id="panel-metal">
+            <h2 class="sector-heading">🔩 Metal Sector</h2>
+            <p class="sector-description">
+                Covers steel, aluminium, copper, zinc companies.
+                Key companies: Tata Steel, JSW Steel, Hindalco, Vedanta, SAIL, NMDC.
+            </p>
+            <div class="empty-msg">📰 No metal news today. Check back soon.</div>
+            <div id="metal-manual-news"></div>
+        </div>
+
+        <!-- FMCG SECTOR PANEL -->
+        <div class="sector-panel" id="panel-fmcg">
+            <h2 class="sector-heading">🛒 FMCG Sector</h2>
+            <p class="sector-description">
+                Covers consumer goods, food, beverages, personal care.
+                Key companies: HUL, ITC, Nestle, Dabur, Britannia, Marico.
+            </p>
+            <div class="empty-msg">📰 No FMCG news today. Check back soon.</div>
+            <div id="fmcg-manual-news"></div>
+        </div>
+
+        <!-- REALTY SECTOR PANEL -->
+        <div class="sector-panel" id="panel-realty">
+            <h2 class="sector-heading">🏠 Realty Sector</h2>
+            <p class="sector-description">
+                Covers real estate developers, REITs, construction.
+                Key companies: DLF, Godrej Properties, Prestige, Brigade, Oberoi.
+            </p>
+            <div class="empty-msg">📰 No realty news today. Check back soon.</div>
+            <div id="realty-manual-news"></div>
+        </div>
+
+        <!-- TELECOM SECTOR PANEL -->
+        <div class="sector-panel" id="panel-telecom">
+            <h2 class="sector-heading">📡 Telecom Sector</h2>
+            <p class="sector-description">
+                Covers telecom operators, tower companies, broadband.
+                Key companies: Airtel, Jio, Vodafone Idea, Indus Towers.
+            </p>
+            <div class="empty-msg">📰 No telecom news today. Check back soon.</div>
+            <div id="telecom-manual-news"></div>
+        </div>
+
+        <!-- AGRICULTURE SECTOR PANEL -->
+        <div class="sector-panel" id="panel-agriculture">
+            <h2 class="sector-heading">🌾 Agriculture Sector</h2>
+            <p class="sector-description">
+                Covers agri commodities, fertilizers, food processing.
+                Key companies: UPL, Coromandel, PI Industries, Kaveri Seed.
+            </p>
+            <div class="empty-msg">📰 No agriculture news today. Check back soon.</div>
+            <div id="agriculture-manual-news"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        // ─────────────────────────────────────
+        // showSector() FUNCTION
+        // This runs when user clicks a tab
+        // It hides all panels and shows only
+        // the one that was clicked
+        // ─────────────────────────────────────
+     
+      function showSector(sectorName, clickedBtn) {
+    console.log("Function running:", sectorName);
+
+    // Step 1 — Hide all panels
+    document.querySelectorAll('.sector-panel').forEach(function(panel) {
+        panel.classList.remove('active');
+    });
+
+    // Step 2 — Remove active from all tabs
+    document.querySelectorAll('.sector-tab').forEach(function(tab) {
+        tab.classList.remove('active');
+    });
+
+    // Step 3 — Find correct panel
+    const targetPanel = document.getElementById('panel-' + sectorName);
+
+    console.log("Target panel:", targetPanel);
+
+    if (targetPanel) {
+        targetPanel.classList.add('active');
+    } else {
+        console.error("Panel not found for:", sectorName);
+    }
+
+    // Step 4 — Highlight tab
+    clickedBtn.classList.add('active');
+}
+
+       // ─────────────────────────────────────
+        // LOAD MANUAL NEWS FROM ADMIN
+        // ─────────────────────────────────────
+
+        function loadManualSectorNews() {
+            const news = JSON.parse(localStorage.getItem('manual_news') || '[]');
+
+            news.forEach(function(item) {
+                if (item.news_type !== 'sector') return;
+
+                const impactLabel =
+                    item.impact === 'bullish' ? '🟢 Bullish' :
+                    item.impact === 'bearish' ? '🔴 Bearish' : '🟡 Neutral';
+
+                const card = `
+                    <div class="news-card">
+                        <h3>${item.headline}</h3>
+                        <div class="news-meta">
+                            <span>📍 ${item.region}</span>
+                            <span>📅 ${item.added_at}</span>
+                        </div>
+                        <div class="key-points-title">🔑 Key Points</div>
+                        <ul>
+                            ${item.keypoints.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                        <span class="tag ${item.impact}">${impactLabel}</span>
+                        <div class="card-links">
+                            ${item.source_url
+                                ? `<a href="${item.source_url}" target="_blank">🔗 ${item.source_name || 'Source'}</a>`
+                                : ''}
+                        </div>
+                    </div>
+                `;
+
+                const sectors = item.sector
+                    ? item.sector.split(',').map(s => s.trim().toLowerCase())
+                    : [];
+
+                sectors.forEach(function(sector) {
+                    const containerId = sector + '-manual-news';
+                    const container = document.getElementById(containerId);
+                    if (container) {
+                        container.insertAdjacentHTML('beforeend', card);
+                    }
+                });
+            });
+        }
+
+        window.onload = function() {
+            loadManualSectorNews();
+        }
+
+    
+        </script>
+        <script src="database.js"></script>
+</body>
+</html>
